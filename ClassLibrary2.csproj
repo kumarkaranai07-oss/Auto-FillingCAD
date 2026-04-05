@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DefineConstants>INCLUDE_AUTOCAD_STUBS</DefineConstants>
+  </PropertyGroup>
+
+  <!-- Build settings appropriate for AutoCAD plugin DLLs -->
+  <PropertyGroup>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+
+  <!-- Exclude stubs from non-Debug builds to avoid stubs being embedded in the Release DLL -->
+  <ItemGroup Condition="'$(Configuration)' != 'Debug'">
+    <Compile Remove="AutoCADStubs.cs" />
+  </ItemGroup>
+
+  <Target Name="PostBuildAutoCADReminder" AfterTargets="Build" Condition=" '$(Configuration)' == 'Release' ">
+    <Message Importance="High" Text="Reminder: For Release builds (NETLOAD into AutoCAD) ensure you add references to AcMgd.dll and AcDbMgd.dll from your AutoCAD installation and build x64." />
+  </Target>
+
+</Project>
